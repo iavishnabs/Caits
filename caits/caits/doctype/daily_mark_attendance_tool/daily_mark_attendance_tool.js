@@ -82,7 +82,7 @@
 			frm.refresh_fields("attendance_mark");
 			if (frm.doc.from_date) {
 				frappe.call({
-					"method": "iwapp_sandp.iwapp_sandp.doctype.daily_mark_attendance_tool.daily_mark_attendance_tool.get_employee_checkin",
+					"method": "caits.caits.doctype.daily_mark_attendance_tool.daily_mark_attendance_tool.get_employee_checkin",
 					"args": {
 						from_date: frm.doc.from_date,
 						shift: frm.doc.shift
@@ -123,7 +123,7 @@
 		create_attendance: function (frm) {
 			if (frm.doc.attendance_mark) {
 				frappe.call({
-					method: "iwapp_sandp.iwapp_sandp.doctype.daily_mark_attendance_tool.daily_mark_attendance_tool.mark_daily_attendance",
+					method: "caits.caits.doctype.daily_mark_attendance_tool.daily_mark_attendance_tool.mark_daily_attendance",
 					args: {
 						mark_att_tool: frm.doc.name
 					},
