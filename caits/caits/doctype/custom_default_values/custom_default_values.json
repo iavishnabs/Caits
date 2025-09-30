@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-02-28 10:37:48.598821",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "default_values",
+  "item_tax_section",
+  "taxes",
+  "item_defaults_section",
+  "item_defaults",
+  "activity_cost_section",
+  "percent"
+ ],
+ "fields": [
+  {
+   "fieldname": "default_values",
+   "fieldtype": "Table",
+   "label": "Default Values",
+   "options": "Custom Default Values Child"
+  },
+  {
+   "fieldname": "item_tax_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "taxes",
+   "fieldtype": "Table",
+   "label": "Taxes",
+   "options": "Custom Default Values Taxes"
+  },
+  {
+   "fieldname": "item_defaults_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "item_defaults",
+   "fieldtype": "Table",
+   "label": "Item Defaults",
+   "options": "Custom Item Defaults"
+  },
+  {
+   "fieldname": "activity_cost_section",
+   "fieldtype": "Section Break",
+   "label": "Activity Cost"
+  },
+  {
+   "fieldname": "percent",
+   "fieldtype": "Percent",
+   "label": "Percent"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-08-13 11:40:57.359326",
+ "modified_by": "Administrator",
+ "module": "caits",
+ "name": "Custom Default Values",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "All",
+   "select": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

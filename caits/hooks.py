@@ -42,6 +42,25 @@ app_license = "mit"
 # include js in page
 # page_js = {"page" : "public/js/file.js"}
 
+doctype_js = {"Purchase Order" : "public/js/purchase_order.js",
+"Purchase Receipt" : "public/js/purchase_receipt.js",
+"Purchase Invoice" : "public/js/purchase_invoice.js",
+"Customer" : "public/js/customer.js", "Supplier" : "public/js/supplier.js",
+"Stock Entry" : "public/js/stock_entry.js", "Stock Reconciliation" : "public/js/stock_reconciliation.js",
+"Sales Order" : "public/js/sales_order.js", "Delivery Note" : "public/js/delivery_note.js",
+"Sales Invoice" : "public/js/sales_invoice.js", "Pick List" : "public/js/pick_list.js",
+"Material Request" : "public/js/material_request.js", "Item" : "public/js/item.js",
+"Installation Note" : "public/js/installation_note.js",
+"Task" : "public/js/task.js", "Opportunity" : "public/js/opportunity.js",
+"Quotation" : "public/js/quotation.js", "Payment Entry" : "public/js/payment_entry.js",
+"Blanket Order" : "public/js/blanket_order.js", "Issue" : "public/js/issue.js",
+"Journal Entry" : "public/js/journal_entry.js", "Address" : "public/js/address.js",
+"Payroll Entry" : "public/js/payroll.js", "Project" : "public/js/project.js"
+}
+doctype_list_js = {"Customer" : "public/js/customer_list.js",
+"Supplier" : "public/js/supplier_list.js",
+"Serial No" : "public/js/serial_no_list.js",
+"Activity Cost" : "public/js/activity_cost_list.js"}
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
@@ -144,17 +163,91 @@ app_license = "mit"
 # 		"on_trash": "method"
 # 	}
 # }
+doc_events = {
+	# "*": {
+	# 	"on_update": "method",.py
+	# 	"on_cancel": "method",
+	# 	"on_trash": "method"
+	# }
+    "Purchase Order": {
+        "validate": "caits.events.purchase_order.validate",
+        "before_save": "caits.events.purchase_order.before_save"
+	},
+     "Purchase Receipt": {
+        "validate": "caits.events.purchase_receipt.validate",
+        "before_save": "caits.events.purchase_receipt.before_save",
+        "on_submit": "caits.events.purchase_receipt.on_submit"
+	},
+    "Purchase Invoice": {
+        "validate": "caits.events.purchase_invoice.validate"
+	},
+     "Customer": {
+        "before_save": "caits.events.customer.before_save"
+	},
+    "Supplier": {
+        "before_save": "caits.events.supplier.before_save"
+	},
+    "Stock Entry": {
+        "validate": "caits.events.stock_entry.validate",
+        "before_save": "caits.events.stock_entry.before_save"
+	},
+    "Delivery Note": {
+        "validate": "caits.events.delivery_note.validate",
+        # "after_insert": "caits.events.delivery_note.after_insert",
+        "before_save": "caits.events.delivery_note.before_save"
+    },
+    "Sales Invoice": {
+        "validate": "caits.events.sales_invoice.validate",
+        "before_save": "caits.events.sales_invoice.before_save"
+    },
+    "Sales Order": {
+        "validate": "caits.events.sales_order.validate"
+    },
+    "Pick List": {
+        "validate": "caits.events.pick_list.validate",
+        "before_save": "caits.events.pick_list.before_save"
+    },
+    "Stock Reconciliation": {
+        "validate": "caits.events.stock_reconciliation.validate",
+        "on_submit": "caits.events.stock_reconciliation.on_submit"
+    },
+    "Serial No": {
+        "before_save": "caits.events.serial_no.before_save"
+    },
+     "Item": {
+        "before_save": "caits.events.item.before_save",
+        # "after_insert": "caits.events.item.after_insert"
+    },
+    "Installation Note": {
+        "validate": "caits.events.installation_note.validate",
+        "before_save": "caits.events.installation_note.before_save"
+    },
+    "Quotation": {
+        "validate": "caits.events.quotation.validate",
+        # "before_save": "caits.events.quotation.before_save"
+    },
+    "Employee": {
+        "before_save" : "caits.events.employee.before_save",
+        "after_insert" : "caits.events.employee.after_insert"
+    },
+     "Payroll Entry": {
+        "before_save": "caits.events.payroll.before_save",
+    },
+    "Salary Structure Assignment": {
+        "before_save": "caits.events.ss_assignment.before_save",
+    },
+    # "Attendance":{
+    #     "after_submit": "caits.events.attendance.after_submit",
+    # }
+}
 
-# Scheduled Tasks
-# ---------------
-
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"caits.tasks.all"
 # 	],
-# 	"daily": [
-# 		"caits.tasks.daily"
-# 	],
+	"daily": [
+		"caits.events.employee.set_age_and_service_schedular"
+	],
 # 	"hourly": [
 # 		"caits.tasks.hourly"
 # 	],
@@ -164,7 +257,8 @@ app_license = "mit"
 # 	"monthly": [
 # 		"caits.tasks.monthly"
 # 	],
-# }
+}
+
 
 # Testing
 # -------
@@ -242,3 +336,95 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+fixtures = [{
+    "dt":"Custom Field",
+    "filters": [
+        ["name", "in", (
+            "Item-custom_has_model_id", "Item-custom_model_id",
+            "Purchase Order Item-custom_has_model_id", "Purchase Order Item-custom_model_id",
+            "Purchase Receipt Item-custom_has_model_id", "Purchase Receipt Item-custom_model_id",
+            "Purchase Receipt-custom_quick_item_entry", "Purchase Receipt-custom_purchase_item_entry",
+            "Purchase Invoice Item-custom_has_model_id", "Purchase Invoice Item-custom_model_id",
+            "Purchase Order Item-custom_has_serial_no", "Purchase Receipt Item-custom_has_serial_no",
+            "Serial No-custom_model_id", "Stock Entry Detail-custom_model_id", "Stock Reconciliation Item-custom_model_id",
+            "Purchase Invoice Item-custom_has_serial_no", "Delivery Note Item-custom_model_id",
+            "Sales Invoice Item-custom_model_id", "Pick List Item-custom_model_id", "Item-custom_item_tax_percentage",
+            "Material Request Item-custom_model_id", "Item-custom_item_default", "Serial No-custom_update_model_id",
+            "Installation Note Item-custom_model_id", "Stock Reconciliation Item-custom_brand",
+            "Stock Entry Detail-custom_brand", "Pick List Item-custom_brand", "Installation Note Item-custom_brand",
+            "Stock Reconciliation Item-custom_section_break_m0cwa", "Stock Reconciliation Item-custom_description",
+            "Sales Order Item-custom_model_id", "Purchase Receipt Item-custom_from_model_id", "Purchase Order Item-custom_from_model_id",
+            "Sales Invoice Item-custom_from_model_id", "Sales Order Item-custom_from_model_id", "Delivery Note Item-custom_from_model_id",
+            "Pick List Item-custom_from_model_id", "Stock Entry Detail-custom_from_model_id", "Stock Reconciliation Item-custom_from_model_id",
+            "Installation Note Item-custom_from_model_id", "Opportunity-custom_project_site_details",
+            "Opportunity-custom_site_address", "Opportunity-custom_site_address_html", "Task-custom_project_name",
+            "Task-custom_customer", "Task-custom_project_site_details", "Task-custom_site_address", "Task-custom_site_address_html",
+            "Quotation-custom_project_site_details", "Quotation-custom_site_address", "Quotation-custom_site_address_html",
+            "Sales Order-custom_project_site_details", "Sales Order-custom_site_address", "Sales Order-custom_site_address_html",
+            "Sales Order-custom_project_name", "Material Request Item-custom_project_name", "Material Request-custom_project_site_details",
+            "Material Request-custom_site_address_html", "Material Request-custom_site_address", "Stock Entry Detail-custom_project_name",
+            "Stock Entry-custom_project_site_details", "Stock Entry-custom_site_address", "Stock Entry-custom_site_address_html",
+            "Stock Entry-custom_project_name", "Stock Entry-custom_customer", "Stock Entry-custom_column_break_htdrj",
+            "Purchase Order-custom_project_name", "Purchase Order-custom_project_site_details", "Purchase Order-custom_site_address",
+            "Purchase Order-custom_site_address_html", "Purchase Receipt Item-custom_project_name", "Purchase Receipt-custom_customer",
+            "Purchase Receipt-custom_project_name", "Purchase Receipt-custom_project_site_details", "Purchase Receipt-custom_site_address",
+            "Purchase Receipt-custom_site_address_html", "Purchase Invoice Item-custom_project_name", "Purchase Invoice-custom_customer",
+            "Purchase Invoice-custom_project_name", "Purchase Invoice-custom_project_site_details", "Purchase Invoice-custom_site_address",
+            "Purchase Invoice-custom_site_address_html", "Delivery Note Item-custom_project_name", "Delivery Note-custom_project_name",
+            "Delivery Note-custom_site_address", "Delivery Note-custom_site_address_html", "Delivery Note-custom_project_site_details",
+            "Installation Note-custom_project_site_details", "Installation Note-custom_site_address", "Installation Note-custom_site_address_html",
+            "Sales Invoice Item-custom_project_name", "Sales Invoice-custom_project_name", "Sales Invoice-custom_project_site_details",
+            "Sales Invoice-custom_site_address", "Sales Invoice-custom_site_address_html", "Payment Entry-custom_project_name",
+            "Payment Entry-custom_project_site_details", "Payment Entry-custom_site_address", "Payment Entry-custom_site_address_html",
+            "Blanket Order-custom_project_site_details", "Blanket Order-custom_site_address", "Blanket Order-custom_site_address_html",
+            "Issue-custom_project_name", "Issue-custom_project_site_details", "Issue-custom_site_address", "Issue-custom_site_address_html",
+            "Journal Entry Account-custom_customer", "Journal Entry Account-custom_project_name", "Journal Entry Account-custom_project_site_details",
+            "Journal Entry Account-custom_site_address", "Journal Entry Account-custom_site_address_html", "Journal Entry Account-custom_display_site_address",
+            "Journal Entry Account-custom_column_break_497ed", "Sales Invoice Item-custom_has_model_id", "Quotation Item-custom_model_id",
+            "Quotation Item-custom_has_model_id", "Quotation Item-custom_from_model_id", "Purchase Order-custom_customer", "Address-custom_location",
+            "Customer-custom_default_values", "Supplier-custom_default_values", "Delivery Note Item-custom_has_batch_no",
+            "Sales Order Item-custom_has_batch_no", "Batch-custom_brand", "Batch-custom_model_id", "Purchase Receipt Item-custom_has_batch_no",
+            "Delivery Note Item-custom_has_model_id", "Delivery Note Item-custom_has_serial_no", "Sales Order Item-custom_has_serial_no",
+            "Sales Order Item-custom_has_model_id", "Delivery Note Item-custom_model_wise_serial", "Purchase Receipt Item-custom_item_group",
+            "Leave Application-custom_shift", "Leave Application-custom_abbr",
+            'Employee-custom_work_from', 'Employee-custom_column_break_g2lqt', 'Employee-custom_age',
+            'Employee-custom_service', 'Employee-custom_column_break_7jvv2', 'Employee-custom_office_location',
+            'Employee-custom_home_location', 'Employee-custom_session_expiry_mobile', 'Employee-custom_section_break_ipltb',
+            'Employee-custom_leave_policy', 'Employee-custom_payable_account', 'Employee-custom_aadhaar_id',
+            'Employee-custom_net_pay', 'Employee-custom_gross_salary', 'Employee-custom_basic_pay', 'Employee-custom_da',
+            'Employee-custom_hra', 'Employee-custom_column_break_aifvf', 'Employee-custom_performance_allowance', 'Employee-custom_seniority_allowance',
+            'Employee-custom_accommodation_allowance', 'Employee-custom_professional_tax', 'Employee-custom_salary_per_day', 'Employee-custom_esi_applicable',
+            'Employee-custom_epf_applicable', 'Employee-custom_column_break_p3ofw', 'Employee-custom_uan', 'Employee-custom_esi_id', 'Employee-custom_epf_id',
+            'Employee-custom_column_break_ai5hr', 'Employee-custom_section_break_ltmhr', 'Material Request-custom_task', 'Project-custom_project_site_details',
+            'Project-custom_site_address', 'Project-custom_site_address_html', "Employee-custom_barcode"
+            )]
+    ]
+    },
+    {"dt":"Property Setter",
+        "filters": [
+            ["doc_type", "in", (
+                "Supplier",
+                "Customer",
+                "Delivery Note Item",
+                "Purchase Receipt Item",
+                "Purchase Invoice Item",
+                "Purchase Order Item",
+                "Sales Invoice Item",
+                "Sales Order Item",
+                "Project",
+                "Item",
+                # "Employee Checkin",
+                "Leave Application",
+                "Employee",
+                "Salary Structure Assignment",
+                "Expense Claim Detail"
+            )]
+        ]
+    }
+    # {
+    #     "dt": "Translation",
+    #     "filters": [
+    #             ["name", "in", ("ec0adfc6e5")]
+    #     ],
+    # }
+]

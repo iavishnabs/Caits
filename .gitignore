@@ -3,5 +3,6 @@
 *.egg-info
 *.swp
 tags
+caits/docs/current
 node_modules
 __pycache__
